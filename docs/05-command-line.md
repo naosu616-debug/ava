@@ -38,6 +38,8 @@ Options:
       --node-arguments     Additional Node.js arguments for launching worker
                            processes (specify as a single string)       [string]
   -s, --serial             Run tests serially                          [boolean]
+      --seed               Seed used to shuffle test files               [string]
+      --shuffle            Run test files in random order               [boolean]
   -t, --tap                Generate TAP output                         [boolean]
   -T, --timeout            Set global timeout (milliseconds or human-readable,
                            e.g. 10s, 2m)                                [string]
@@ -129,6 +131,17 @@ npx ava --match='foo*' --match='*bar'
 ```
 
 Note that a match pattern takes precedence over the `.only` modifier. Only tests with an explicit title are matched. Tests without titles or whose title is derived from the implementation function will be skipped when `--match` is used.
+
+## Shuffling test files
+
+Use `--shuffle` to run test files in random order. AVA prints the generated seed so you can rerun the same order:
+
+```console
+npx ava --shuffle
+npx ava --seed=issue-595
+```
+
+Providing `--seed` also enables shuffling. Shuffling applies after configured test file sorting, and disables AVA's previous-failures-first cache for that run so the same seed reproduces the same file order.
 
 Here's what happens when you run AVA with a match pattern of `*oo*` and the following tests:
 
